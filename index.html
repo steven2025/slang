@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>俚语/俗语文化翻译器 — Slang & Idiom Culture Translator</title>
+<style>
+:root{
+  --bg:#0b1020;
+  --card:#0f1724;
+  --accent:#00d4ff;
+  --glass:rgba(255,255,255,0.04);
+}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+}
+body{
+  background:linear-gradient(180deg,#02040a 0%, #071026 60%);
+  color:#e6eef8;
+}
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:20px;
+  padding:20px 28px 16px;
+  box-sizing:border-box;
+}
+.header{
+  width:100%;
+  box-sizing:border-box;
+  padding:18px 28px 6px;
+}
+.header-inner{
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(255,255,255,0.02));
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 40px rgba(2,6,23,0.8);
+  padding:16px 80px 18px;
+  position:relative;
+  text-align:center;
+}
+.title{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.title .main{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:0.04em;
+  color:#f5fbff;
+  text-shadow:0 0 18px rgba(0,212,255,0.8);
+}
+.dev{
+  margin-top:6px;
+  font-size:14px;
+  opacity:0.92;
+  color:#b9ecff;
+}
+#downloadBtn{
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+}
+.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+  border-radius:14px;
+  padding:14px;
+  box-shadow:0 8px 30px rgba(2,6,23,0.6);
+}
+.left{
+  padding:10px;
+}
+.section-label{
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+  opacity:0.9;
+}
+.country-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 9px;
+  border-radius:10px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:all .18s;
+  font-size:14px;
+}
+.country-item:hover{
+  transform:translateX(6px);
+  box-shadow:0 6px 20px rgba(0,212,255,0.08);
+}
+.country-item.active{
+  background:linear-gradient(90deg,rgba(0,212,255,0.16),rgba(0,212,255,0.04));
+  border:1px solid rgba(0,212,255,0.44);
+}
+.country-pill{
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.06),transparent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:18px;
+}
+.country-name{
+  flex:1;
+}
+.categories{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.cat-btn{
+  padding:8px 12px;
+  border-radius:12px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.03);
+  cursor:pointer;
+  transition:transform .12s,box-shadow .12s,background .12s;
+  font-size:13px;
+}
+.cat-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+.cat-btn.active{
+  background:linear-gradient(90deg,var(--accent),#3bbef0);
+  color:#021029;
+  font-weight:700;
+}
+.center{
+  padding:10px 12px 14px;
+  display:flex;
+  flex-direction:column;
+}
+#centerTitle{
+  font-size:18px;
+  font-weight:700;
+}
+.list{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:12px;
+}
+.item-card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);
+  padding:12px 13px 11px;
+  border-radius:13px;
+  cursor:pointer;
+  transition:transform .12s,box-shadow .12s,background .12s;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.item-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 38px rgba(0,0,0,0.7);
+  background:linear-gradient(180deg,rgba(0,212,255,0.12),transparent);
+}
+.item-term{
+  font-weight:800;
+  font-size:18px;
+  margin-bottom:4px;
+}
+.item-sub{
+  font-size:14px;
+  opacity:0.85;
+}
+.detail-wrapper{
+  margin-top:16px;
+}
+.card-detail{
+  padding:16px 16px 14px;
+  border-radius:13px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);
+  min-height:180px;
+}
+#detailTerm{
+  font-weight:800;
+  font-size:20px;
+}
+#detailDef{
+  margin-top:8px;
+  opacity:0.92;
+  font-size:15px;
+}
+.lang-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.lang-btn{
+  flex:1 1 120px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px dashed rgba(255,255,255,0.16);
+  text-align:center;
+  cursor:pointer;
+  font-size:13px;
+  transition:background .12s,transform .12s;
+}
+.lang-btn:hover{
+  background:rgba(0,212,255,0.13);
+  transform:translateY(-2px);
+}
+.lang-btn.active{
+  background:linear-gradient(90deg,var(--accent),#46c8ff);
+  color:#02101b;
+  border-style:solid;
+}
+#detailExample{
+  margin-top:12px;
+  opacity:0.95;
+  font-size:14px;
+  line-height:1.5;
+}
+.footer{
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  opacity:0.7;
+  padding:4px 0 10px;
+}
+.btn-3d{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#0ff6ff33,#00a7d655);
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 24px rgba(0,0,0,0.7), 0 2px 0 rgba(255,255,255,0.12) inset;
+  color:#021016;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+.btn-3d:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.85);
+}
+.cursor-glow{
+  position:fixed;
+  pointer-events:none;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  mix-blend-mode:screen;
+  background:radial-gradient(circle, rgba(0,212,255,0.18) 0%, rgba(0,212,255,0.02) 40%, transparent 60%);
+  transform:translate(-50%,-50%);
+  transition:transform .06s;
+  z-index:999;
+}
+@media (max-width:1000px){
+  .app{
+    grid-template-columns:1fr;
+    grid-auto-rows:auto;
+    padding:10px 12px 10px;
+  }
+  .header{
+    padding:10px 10px 4px;
+  }
+  .header-inner{
+    padding:12px 60px 14px;
+  }
+  #downloadBtn{
+    right:10px;
+  }
+  .center{
+    width:100%;
+  }
+}
+
+/* 平板设备优化 */
+@media (max-width:768px){
+  .header-inner{
+    padding:10px 40px 12px;
+  }
+  .title .main{
+    font-size:22px;
+  }
+  .dev{
+    font-size:12px;
+  }
+  .btn-3d{
+    padding:8px 12px;
+    font-size:12px;
+  }
+  #downloadBtn{
+    position:relative;
+    right:0;
+    top:0;
+    transform:none;
+    margin-top:10px;
+  }
+  .left{
+    padding:8px;
+  }
+  .category-item, .lang-btn{
+    font-size:12px;
+  }
+  .item-term{
+    font-size:16px;
+  }
+  .item-sub{
+    font-size:13px;
+  }
+  #detailTerm{
+    font-size:18px;
+  }
+  #detailDef, #detailExample{
+    font-size:14px;
+  }
+}
+
+/* 手机设备优化 */
+@media (max-width:480px){
+  body{
+    font-size:14px;
+  }
+  .app{
+    padding:8px 8px 8px;
+    gap:15px;
+  }
+  .header{
+    padding:8px 8px 4px;
+  }
+  .header-inner{
+    padding:8px 20px 10px;
+  }
+  .title .main{
+    font-size:18px;
+  }
+  .dev{
+    font-size:11px;
+  }
+  .section-label{
+    font-size:12px;
+  }
+  .country-item, .cat-btn, .lang-btn{
+    font-size:11px;
+  }
+  .item-card{
+    padding:12px;
+  }
+  .item-term{
+    font-size:14px;
+  }
+  .item-sub{
+    font-size:12px;
+  }
+  .card-detail{
+    padding:12px 12px 10px;
+  }
+  #detailTerm{
+    font-size:16px;
+  }
+  #detailDef, #detailExample{
+    font-size:13px;
+  }
+  .lang-row{
+    gap:6px;
+  }
+  .lang-btn{
+    flex:1 1 80px;
+    padding:6px 8px;
+  }
+  .footer{
+    font-size:11px;
+  }
+  .cursor-glow{
+    display:none; /* 在手机上禁用光标特效 */
+  }
+}
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="title">
+      <div class="main">俚语/俗语文化翻译器 — Slang &amp; Idiom Culture Translator</div>
+      <div class="dev">程序开发：鄢清华（重庆工商大学） — Developer: YAN Qinghua (Chongqing Technology and Business University)</div>
+    </div>
+    <button class="btn-3d" id="downloadBtn">下载单文件 / Download</button>
+  </div>
+</div>
+
+<div class="app">
+  <div class="left panel">
+    <div class="section-label">国家 / 地区 Countries / Regions</div>
+    <div id="countryList" style="margin-top:10px"></div>
+    <hr style="opacity:0.06;margin:12px 0">
+    <div class="section-label">类别 Categories</div>
+    <div class="categories" id="categoryList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="center panel">
+    <strong id="centerTitle">选择一个国家和类别 / Choose a Country &amp; Category</strong>
+    <div class="list" id="slangList"></div>
+
+    <div class="detail-wrapper">
+      <div class="card-detail" id="detailCard">
+        <div id="detailTerm">—</div>
+        <div id="detailDef">
+          请选择一条俚语 / 俗语查看多语种解释。<br>
+          Select a slang / idiom to see multilingual explanations.
+        </div>
+        <div class="lang-row" id="langButtons"></div>
+        <div id="detailExample"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  数据为嵌入式静态词库，适用于离线嵌入演示 | Embedded offline dataset for demo
+</div>
+
+<script>
+/* ====== EMBEDDED FULL DATA ======
+   Structure: SLANG_DATA[country][category] = [{term, en, zh, note?}] */
+
+const SLANG_DATA = {
+  "China": {
+    "人际关系": [
+      {"term":"物以类聚，人以群分","en":"Birds of a feather flock together","zh":"人们倾向与相似的人聚在一起。"},
+      {"term":"患难见真情","en":"A friend in need is a friend indeed","zh":"困难时才能看出谁是真朋友。"},
+      {"term":"酒肉朋友","en":"Fair-weather friends","zh":"只图吃喝玩的朋友，不可靠。"},
+      {"term":"狐朋狗友","en":"Bad company","zh":"行为不端、交往不良的朋友。"},
+      {"term":"话不投机半句多","en":"If you don't see eye to eye, fewer words are better","zh":"意见不合时多说反而多。"},
+      {"term":"人走茶凉","en":"Once the person is gone, sentiments cool","zh":"人不在身边，关心就少了。"},
+      {"term":"远亲不如近邻","en":"A distant relative is not as good as a near neighbor","zh":"远处亲人不如近邻方便。"},
+      {"term":"有福同享，有难同当","en":"Share happiness and hardship together","zh":"同甘共苦。"},
+      {"term":"近朱者赤，近墨者黑","en":"One takes the color of one's company","zh":"交友影响人品。"},
+      {"term":"投桃报李","en":"Give and take; reciprocate favors","zh":"互相回报恩惠。"}
+    ],
+    "行为表现": [
+      {"term":"三心二意","en":"Half-hearted; indecisive","zh":"做事不专心，犹豫不决。"},
+      {"term":"雷厉风行","en":"Act with thunder and wind; be decisive","zh":"办事果断迅速。"},
+      {"term":"拍马屁","en":"To flatter; brown-nosing","zh":"讨好、奉承上级。"},
+      {"term":"瞎折腾","en":"Mess around pointlessly","zh":"无意义地忙碌或折腾。"},
+      {"term":"抱佛脚","en":"Cram at the last minute","zh":"临时抱佛脚，临阵磨枪。"},
+      {"term":"认怂","en":"Admit defeat; back down","zh":"示弱或认输。"},
+      {"term":"打鸡血","en":"Get pumped up; overhyped","zh":"过度激励或兴奋。"},
+      {"term":"一条心","en":"Be of one mind; unite","zh":"大家同心协力。"},
+      {"term":"翻车","en":"To screw up; fail disastrously","zh":"行动失败，出糗。"},
+      {"term":"偷奸耍滑","en":"Cut corners; shirk duty","zh":"耍小聪明以逃避责任。"}
+    ],
+    "情绪状态": [
+      {"term":"气炸了","en":"Blown up; furious","zh":"非常生气。"},
+      {"term":"乐开花","en":"Be overjoyed","zh":"高兴得像开花一样。"},
+      {"term":"心里打鼓","en":"Have butterflies in the stomach","zh":"心里忐忑不安。"},
+      {"term":"愁眉苦脸","en":"Wear a worried face","zh":"愁苦的表情。"},
+      {"term":"心花怒放","en":"Be elated; jubilant","zh":"心中喜悦像花开。"},
+      {"term":"心灰意冷","en":"Disheartened","zh":"失望沮丧。"},
+      {"term":"哭笑不得","en":"Neither laugh nor cry; awkward","zh":"处境尴尬，不知如何反应。"},
+      {"term":"心里堵得慌","en":"Feel blocked in the heart; distressed","zh":"心里不舒服、压抑。"},
+      {"term":"吓出一身冷汗","en":"Break out in a cold sweat from fear","zh":"吓得大汗淋漓。"},
+      {"term":"伤心巴巴","en":"Heartbroken","zh":"非常伤心的样子。"}
+    ],
+    "工作 / 学习": [
+      {"term":"摸鱼","en":"Slack off; goof off","zh":"工作时偷懒、消极怠工。"},
+      {"term":"卷起来","en":"Involution; over-competitiveness","zh":"内卷，过度竞争。"},
+      {"term":"打工人","en":"Worker (meme)","zh":"职场打拼者自称。"},
+      {"term":"画大饼","en":"Draw big promises; empty promises","zh":"吹嘘未来但无依据。"},
+      {"term":"挂科","en":"Fail a course","zh":"考试未通过。"},
+      {"term":"摆烂","en":"Give up on improving; let it rot","zh":"消极应付、不作为。"},
+      {"term":"领盒饭","en":"Get fired; be done for","zh":"被淘汰或遭遇失败。"},
+      {"term":"事半功倍","en":"Half the effort, double the result","zh":"效率高，成果大。"},
+      {"term":"事倍功半","en":"Twice the effort, half the result","zh":"效率低，得不偿失。"},
+      {"term":"加班狗","en":"Overtime worker (slang)","zh":"经常加班的人。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"月光族","en":"Month-to-month spenders","zh":"工资常常花光的人。"},
+      {"term":"啃老族","en":"Depend on parents; boomerang kids","zh":"成年仍靠父母生活。"},
+      {"term":"铁公鸡","en":"Stingy person; cheapskate","zh":"非常小气的人。"},
+      {"term":"一夜暴富","en":"Get rich overnight","zh":"短时间内发财。"},
+      {"term":"穷得叮当响","en":"Poor as can be","zh":"非常穷。"},
+      {"term":"富得流油","en":"Extremely rich","zh":"非常有钱。"},
+      {"term":"看人下菜碟","en":"Treat people according to status","zh":"根据对象不同态度不同。"},
+      {"term":"败家子","en":"Spendthrift child","zh":"浪费家产的人。"},
+      {"term":"穷开心","en":"Be happily poor","zh":"虽然穷但心态好。"},
+      {"term":"钱不是万能的","en":"Money isn't everything","zh":"金钱不能解决一切。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"一见钟情","en":"Love at first sight","zh":"第一次见面就爱上。"},
+      {"term":"缘分天注定","en":"Fate decides relationships","zh":"爱情由缘分决定。"},
+      {"term":"吃醋","en":"Jealousy (in love)","zh":"因恋人注意别人而吃醋。"},
+      {"term":"喜新厌旧","en":"Love the new, dislike the old","zh":"喜欢新鲜事物，厌弃旧的。"},
+      {"term":"剩男剩女","en":"Leftover men/women","zh":"未婚到较大年龄的人。"},
+      {"term":"情人眼里出西施","en":"Beauty is in the eye of the beholder","zh":"爱人眼中最美。"},
+      {"term":"扯皮","en":"Bicker; quarrel","zh":"为小事争吵。"},
+      {"term":"心头宝儿","en":"Beloved","zh":"心爱的人。"},
+      {"term":"凑合过","en":"Make do in marriage","zh":"将就过日子。"},
+      {"term":"黏糊糊","en":"Clingy","zh":"过分黏对方。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"累成狗","en":"Exhausted","zh":"非常疲惫。"},
+      {"term":"像条咸鱼","en":"Like a salted fish; lethargic","zh":"毫无生气。"},
+      {"term":"上火","en":"Get 'inner heat' (TCM)","zh":"中医里指身体不舒服，易上火。"},
+      {"term":"吃不消","en":"Can't take it; can't stand it","zh":"受不了某种负担。"},
+      {"term":"半死不活","en":"Half-dead; listless","zh":"极为虚弱或没精打采。"},
+      {"term":"打鸡血","en":"Super energetic","zh":"精神异常亢奋。"},
+      {"term":"瘫成一坨","en":"Collapsed from tiredness","zh":"累得瘫倒。"},
+      {"term":"要虚脱了","en":"About to faint from exhaustion","zh":"体力接近耗尽。"},
+      {"term":"病恹恹","en":"Looking ill; sickly","zh":"身体弱，没精神。"},
+      {"term":"黑起眼圈了","en":"Have dark circles under eyes","zh":"熬夜或疲劳造成的黑眼圈。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"风雨同舟","en":"Weather the storm together","zh":"同心协力渡难关。"},
+      {"term":"晴天霹雳","en":"A bolt from the blue; shocking news","zh":"意外又震惊的事。"},
+      {"term":"雨过天晴","en":"After rain comes fair weather","zh":"困境过去，好转。"},
+      {"term":"乌云压顶","en":"Gloomy clouds overhead; oppressive situation","zh":"心情沉重或形势严峻。"},
+      {"term":"水到渠成","en":"When conditions are right, it will happen","zh":"条件具备，事情自然成。"},
+      {"term":"风平浪静","en":"Calm and peaceful","zh":"没有波澜。"},
+      {"term":"一石激起千层浪","en":"A small act causes big repercussions","zh":"小事引发大反响。"},
+      {"term":"天有不测风云","en":"Unexpected things happen","zh":"世事难料。"},
+      {"term":"起大雾了","en":"Heavy fog","zh":"形容山城或天气雾大。"},
+      {"term":"热得要命","en":"Terribly hot","zh":"天气极热。"}
+    ]
+  },
+
+  "Chongqing": {
+    "人际关系": [
+      {"term":"摆龙门阵","en":"Shoot the breeze; chat","zh":"闲聊、唠嗑。"},
+      {"term":"瓜不瓜哦","en":"Are you daft? (slang)","zh":"调侃某人傻或做错事。"},
+      {"term":"耍朋友","en":"Have a relationship; date","zh":"谈恋爱。"},
+      {"term":"整朋友","en":"Ask a friend for a favor","zh":"找朋友帮忙。"},
+      {"term":"背时遭人整","en":"Unlucky and targeted","zh":"倒霉受人欺负。"},
+      {"term":"有啥子说啥子","en":"Speak directly; say it as it is","zh":"直来直去地说话。"},
+      {"term":"闹掰了","en":"Break up; fall out","zh":"关系破裂。"},
+      {"term":"老子晓得得很","en":"I know it very well","zh":"很了解/肯定。"},
+      {"term":"一个筋斗翻到一堆去","en":"A whole crowd","zh":"一大群人聚在一起。"},
+      {"term":"心头好","en":"Beloved; favorite","zh":"喜欢的人或事物。"}
+    ],
+    "行为表现": [
+      {"term":"雄起","en":"Go for it!; cheer up","zh":"加油鼓励。"},
+      {"term":"整起走","en":"Let's do it; get moving","zh":"开始行动。"},
+      {"term":"瞎搞","en":"Mess around","zh":"乱弄、胡闹。"},
+      {"term":"扯把子","en":"Boast; brag","zh":"吹牛。"},
+      {"term":"撇脱","en":"Shake off; get rid of","zh":"摆脱。"},
+      {"term":"巴适得板","en":"Extremely comfortable; awesome","zh":"非常舒服或好。"},
+      {"term":"火起飞了","en":"Lose one's temper","zh":"脾气上来。"},
+      {"term":"登得很","en":"Energetic; spry","zh":"动作轻快。"},
+      {"term":"瞎起哄","en":"Cause a fuss","zh":"无意义地起哄。"},
+      {"term":"摆烂起走","en":"Give up and leave","zh":"放弃不管。"}
+    ],
+    "情绪状态": [
+      {"term":"火得很","en":"Very angry","zh":"怒火中烧。"},
+      {"term":"慌得一批","en":"Very panicked","zh":"非常慌乱。"},
+      {"term":"炸毛了","en":"Freak out; get mad","zh":"突然发毛、发脾气。"},
+      {"term":"伤心巴巴","en":"Heartbroken","zh":"非常伤心。"},
+      {"term":"巴心巴肝","en":"Sincere; wholehearted","zh":"真心实意。"},
+      {"term":"心头堵得慌","en":"Feel stifled; depressed","zh":"心里堵得慌。"},
+      {"term":"有点板眼","en":"Pretty good; acceptable","zh":"还不错。"},
+      {"term":"耍脾气","en":"Throw a tantrum","zh":"发脾气。"},
+      {"term":"虚火上头","en":"Irritated internally","zh":"心里不舒服、火气上来。"},
+      {"term":"烦起火","en":"Annoyed to anger","zh":"烦到生气。"}
+    ],
+    "工作 / 学习": [
+      {"term":"加班加起走","en":"Keep working overtime","zh":"继续加班。"},
+      {"term":"耍懒","en":"Slack off","zh":"偷懒。"},
+      {"term":"整不赢","en":"Can't make it work","zh":"解决不了。"},
+      {"term":"累成瓜了","en":"Exhausted; wiped out","zh":"累得要死。"},
+      {"term":"稳起走","en":"Steady go; keep it steady","zh":"稳扎稳打。"},
+      {"term":"脑壳痛","en":"Headache; troublesome","zh":"头疼，麻烦事。"},
+      {"term":"扯不清","en":"Too messy to sort out","zh":"搞不清楚。"},
+      {"term":"掉起皮来","en":"Work hard but get little","zh":"吃力不讨好。"},
+      {"term":"划不来","en":"Not worth it","zh":"不划算。"},
+      {"term":"要得要得","en":"Alright, hurry up","zh":"赶快做吧。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"穷得叮当响","en":"Very poor","zh":"非常穷。"},
+      {"term":"有钱得很","en":"Very rich","zh":"很有钱。"},
+      {"term":"败家娃儿","en":"Spendthrift","zh":"乱花钱的人。"},
+      {"term":"守得紧","en":"Very stingy","zh":"很抠门。"},
+      {"term":"勒是要发了哦","en":"About to get rich (slang)","zh":"要发财了（调侃）。"},
+      {"term":"吃香得很","en":"Very popular; in demand","zh":"吃香、受欢迎。"},
+      {"term":"看人下菜碟","en":"Treat according to status","zh":"看人说话。"},
+      {"term":"拱到点子上去了","en":"Hit the jackpot","zh":"抓住关键利益。"},
+      {"term":"划得来","en":"Worth it","zh":"划算。"},
+      {"term":"啷个搞得嘛","en":"How come? (express frustration)","zh":"无奈感叹。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"耍朋友","en":"Date someone","zh":"谈恋爱。"},
+      {"term":"喜欢得很嘛","en":"Really like someone","zh":"非常喜欢。"},
+      {"term":"吃醋得很","en":"Very jealous","zh":"吃醋严重。"},
+      {"term":"心头宝儿","en":"Beloved","zh":"心爱的人。"},
+      {"term":"黏糊糊","en":"Clingy","zh":"黏人。"},
+      {"term":"看顺眼了","en":"Like the look of someone","zh":"看中某人。"},
+      {"term":"凑合过","en":"Make do in marriage","zh":"将就过日子。"},
+      {"term":"巴心巴肝对你","en":"Be wholehearted to you","zh":"对你真心实意。"},
+      {"term":"扯皮（吵架）","en":"Quarrel","zh":"吵架。"},
+      {"term":"弄得恼火","en":"Make someone angry","zh":"惹人生气。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"瘫成一坨","en":"Collapsed from tiredness","zh":"累趴。"},
+      {"term":"要虚脱了","en":"About to faint","zh":"快虚脱。"},
+      {"term":"脑壳痛","en":"Headache","zh":"头疼。"},
+      {"term":"胃口好得板","en":"Great appetite","zh":"食欲很好。"},
+      {"term":"吃撑了","en":"Overate","zh":"吃太多。"},
+      {"term":"病恹恹","en":"Sickly","zh":"看起来病弱。"},
+      {"term":"累成瓜了","en":"Exhausted","zh":"非常累。"},
+      {"term":"黑起眼圈了","en":"Dark circles under eyes","zh":"熬夜黑眼圈。"},
+      {"term":"虚得很","en":"Very weak","zh":"身体虚弱。"},
+      {"term":"耍脱了","en":"Physically drained","zh":"被掏空。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"火炉城","en":"Furnace city (very hot)","zh":"重庆夏天很热的称呼。"},
+      {"term":"闷得很","en":"Sultry; stifling","zh":"潮热难受。"},
+      {"term":"下头又落雨了","en":"It's raining again","zh":"重庆多雨。"},
+      {"term":"雾起早","en":"Fog rises early","zh":"山城经常起雾。"},
+      {"term":"热到冒油","en":"So hot you 'sweat oil'","zh":"形容极度炎热。"},
+      {"term":"阴得很","en":"Very overcast","zh":"阴沉。"},
+      {"term":"起大雾了","en":"Heavy fog","zh":"雾大能见度低。"},
+      {"term":"热得要命","en":"Terribly hot","zh":"热死人的感觉。"},
+      {"term":"冷飕飕","en":"Chilly; damp cold","zh":"阴冷潮湿。"},
+      {"term":"天老黑老黑的","en":"The sky's so dark","zh":"阴天或天色早黑。"}
+    ]
+  },
+
+  "UK": {
+    "人际关系": [
+      {"term":"mate","en":"mate","zh":"朋友（英式口语）。"},
+      {"term":"old friend","en":"old friend","zh":"老朋友。"},
+      {"term":"to get on like a house on fire","en":"get on very well","zh":"相处非常好。"},
+      {"term":"to be thick as thieves","en":"very close friends","zh":"关系密切。"},
+      {"term":"chum","en":"chum","zh":"老友，较老式。"},
+      {"term":"to be on nodding terms","en":"barely acquaintance","zh":"点头之交。"},
+      {"term":"to give someone the elbow","en":"to reject someone","zh":"把某人冷落或拒绝。"},
+      {"term":"to be chummy with","en":"to be friendly with","zh":"关系好。"},
+      {"term":"old boy/girl","en":"old boy/girl","zh":"老同学/校友称呼。"},
+      {"term":"to keep schtum","en":"keep quiet","zh":"保持沉默。"}
+    ],
+    "行为表现": [
+      {"term":"to faff about","en":"to waste time","zh":"磨蹭、浪费时间。"},
+      {"term":"to blag","en":"to blag","zh":"用花言巧语达到目的。"},
+      {"term":"to kip","en":"to nap","zh":"小睡。"},
+      {"term":"to skive","en":"to skive","zh":"逃课/逃工。"},
+      {"term":"to bung something in","en":"to put something in quickly","zh":"随手塞入。"},
+      {"term":"to have a go","en":"to try","zh":"试一试。"},
+      {"term":"to nip out","en":"to go out briefly","zh":"短时间出门。"},
+      {"term":"to leg it","en":"to run away","zh":"赶紧跑。"},
+      {"term":"to pull one's weight","en":"do one's share","zh":"尽自己份内的事。"},
+      {"term":"to give it a lash","en":"to try hard","zh":"努力一试。"}
+    ],
+    "情绪状态": [
+      {"term":"chuffed","en":"pleased","zh":"高兴、得意。"},
+      {"term":"gutted","en":"very disappointed","zh":"非常失望。"},
+      {"term":"miffed","en":"slightly annoyed","zh":"有点生气。"},
+      {"term":"over the moon","en":"extremely happy","zh":"非常开心。"},
+      {"term":"cheesed off","en":"fed up","zh":"厌烦。"},
+      {"term":"in bits","en":"very upset","zh":"心碎难过。"},
+      {"term":"on edge","en":"tense; nervous","zh":"紧张不安。"},
+      {"term":"have a strop","en":"throw a tantrum","zh":"发脾气。"},
+      {"term":"peckish","en":"slightly hungry","zh":"有点饿。"},
+      {"term":"buzzing","en":"excited","zh":"兴奋。"}
+    ],
+    "工作 / 学习": [
+      {"term":"knuckle down","en":"start working hard","zh":"埋头苦干。"},
+      {"term":"pull an all-nighter","en":"stay up all night to work/study","zh":"熬夜。"},
+      {"term":"to slog","en":"work hard","zh":"努力工作。"},
+      {"term":"to muck in","en":"join in and help","zh":"一起帮忙。"},
+      {"term":"to foot the bill","en":"to pay","zh":"买单。"},
+      {"term":"to be cream crackered","en":"exhausted","zh":"筋疲力尽。"},
+      {"term":"to clock off","en":"finish work","zh":"下班。"},
+      {"term":"to be snowed under","en":"overwhelmed with work","zh":"工作堆积。"},
+      {"term":"to pull your weight","en":"do your share","zh":"尽职责。"},
+      {"term":"to be on the pull","en":"trying to pick someone up","zh":"搭讪找对象。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"posh","en":"upper-class, fancy","zh":"高档、有钱。"},
+      {"term":"chav","en":"lower-class stereotype (derogatory)","zh":"刻板印象，贬义。"},
+      {"term":"to be loaded","en":"very rich","zh":"很有钱。"},
+      {"term":"to be skint","en":"broke","zh":"没钱。"},
+      {"term":"to live hand to mouth","en":"survive with difficulty","zh":"勉强度日。"},
+      {"term":"to be well-off","en":"financially comfortable","zh":"小康。"},
+      {"term":"to be minted","en":"very rich (slang)","zh":"有钱。"},
+      {"term":"to splash out","en":"spend lavishly","zh":"大手笔花钱。"},
+      {"term":"to tighten one's belt","en":"economize","zh":"勒紧裤腰带，节省。"},
+      {"term":"to earn a crust","en":"earn a living","zh":"谋生。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"to fancy someone","en":"to like someone","zh":"喜欢某人。"},
+      {"term":"to pop the question","en":"propose marriage","zh":"求婚。"},
+      {"term":"to be head over heels","en":"very much in love","zh":"深深地爱上。"},
+      {"term":"to have a crush","en":"to be infatuated","zh":"迷恋某人。"},
+      {"term":"to be seeing someone","en":"to date someone","zh":"在约会/交往中。"},
+      {"term":"to go steady","en":"be in a steady relationship","zh":"稳定交往。"},
+      {"term":"to be on the pull","en":"trying to pick someone up","zh":"搭讪找对象。"},
+      {"term":"to tie the knot","en":"to get married","zh":"结婚。"},
+      {"term":"to be two-timing","en":"cheat on someone","zh":"劈腿。"},
+      {"term":"to be lovey-dovey","en":"excessively affectionate","zh":"秀恩爱。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"poorly","en":"ill; unwell","zh":"不舒服。"},
+      {"term":"peaky","en":"appearing unwell","zh":"看起来不舒服。"},
+      {"term":"to be knackered","en":"exhausted","zh":"筋疲力尽。"},
+      {"term":"to have a dicky stomach","en":"stomach upset","zh":"肚子不舒服。"},
+      {"term":"to be under the weather","en":"slightly ill","zh":"身体不适。"},
+      {"term":"to feel rough","en":"feel unwell","zh":"感觉糟糕。"},
+      {"term":"to be off colour","en":"not quite well","zh":"状态不好。"},
+      {"term":"to be fit as a fiddle","en":"very healthy","zh":"非常健康。"},
+      {"term":"to be on the mend","en":"recovering","zh":"正在恢复。"},
+      {"term":"to have a kip","en":"take a nap","zh":"打盹。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"it's chucking it down","en":"it's raining heavily","zh":"下大雨。"},
+      {"term":"a bit nippy","en":"a little chilly","zh":"有点冷。"},
+      {"term":"it's baltic","en":"very cold","zh":"非常冷。"},
+      {"term":"it's a scorcher","en":"very hot day","zh":"热得不得了。"},
+      {"term":"it's blowing a gale","en":"very windy","zh":"风很大。"},
+      {"term":"it's overcast","en":"cloudy","zh":"多云。"},
+      {"term":"muggy","en":"humid and uncomfortable","zh":"闷热潮湿。"},
+      {"term":"it's brass monkeys","en":"idiom: very cold","zh":"非常寒冷（俚语）。"},
+      {"term":"sunny spells","en":"occasional sunshine","zh":"间歇性晴天。"},
+      {"term":"a sea breeze","en":"cool breeze from sea","zh":"海风。"}
+    ]
+  },
+
+  "USA": {
+    "人际关系": [
+      {"term":"buddy","en":"buddy","zh":"朋友。"},
+      {"term":"pal","en":"pal","zh":"兄弟、朋友。"},
+      {"term":"bestie","en":"best friend","zh":"最好的朋友（年轻人）。"},
+      {"term":"ride or die","en":"loyal friend","zh":"生死之交。"},
+      {"term":"fair-weather friend","en":"friend only in good times","zh":"只在顺境的朋友。"},
+      {"term":"to hang out","en":"to spend time together","zh":"一起玩耍/闲逛。"},
+      {"term":"to wing it","en":"do without preparation","zh":"临时应付。"},
+      {"term":"to stand someone up","en":"to not show up for a date","zh":"放别人鸽子。"},
+      {"term":"to give someone the cold shoulder","en":"ignore someone","zh":"冷落某人。"},
+      {"term":"to shoot the breeze","en":"chat casually","zh":"闲聊。"}
+    ],
+    "行为表现": [
+      {"term":"to hustle","en":"to work hard or hustle","zh":"拼命工作/忽悠。"},
+      {"term":"to chill","en":"to relax","zh":"放松。"},
+      {"term":"to screw up","en":"to make a mistake","zh":"搞砸了。"},
+      {"term":"to bail","en":"to leave suddenly","zh":"突然离开。"},
+      {"term":"to cop out","en":"to avoid responsibility","zh":"退缩/逃避。"},
+      {"term":"to wing it","en":"improvise","zh":"即兴发挥。"},
+      {"term":"to duck out","en":"leave quietly","zh":"溜走。"},
+      {"term":"to beef up","en":"to strengthen","zh":"增强。"},
+      {"term":"to pig out","en":"to overeat","zh":"暴饮暴食。"},
+      {"term":"to step up","en":"take responsibility","zh":"站出来承担。"}
+    ],
+    "情绪状态": [
+      {"term":"stoked","en":"very excited","zh":"非常兴奋。"},
+      {"term":"bummed","en":"disappointed","zh":"沮丧失望。"},
+      {"term":"pissed off","en":"angry","zh":"很生气（粗俗）。"},
+      {"term":"on cloud nine","en":"extremely happy","zh":"非常幸福。"},
+      {"term":"fed up","en":"annoyed/tired of something","zh":"受够了。"},
+      {"term":"freak out","en":"panic or get very upset","zh":"惊慌失措。"},
+      {"term":"chill","en":"calm, relaxed","zh":"冷静/放松。"},
+      {"term":"peeved","en":"annoyed","zh":"很生气。"},
+      {"term":"elated","en":"extremely happy","zh":"高兴异常。"},
+      {"term":"bitter","en":"resentful","zh":"怀恨在心。"}
+    ],
+    "工作 / 学习": [
+      {"term":"cram","en":"study intensively at the last minute","zh":"临时抱佛脚。"},
+      {"term":"pull an all-nighter","en":"stay up all night","zh":"熬夜赶工。"},
+      {"term":"to grind","en":"work hard consistently","zh":"苦干、努力。"},
+      {"term":"to boss someone around","en":"order people","zh":"发号施令。"},
+      {"term":"to get the hang of it","en":"learn how to do something","zh":"掌握诀窍。"},
+      {"term":"to hit the books","en":"study hard","zh":"用功学习。"},
+      {"term":"to slack off","en":"be lazy at work","zh":"偷懒。"},
+      {"term":"to clock in","en":"start work","zh":"打卡上班。"},
+      {"term":"to knock off","en":"stop work/end shift","zh":"下班。"},
+      {"term":"to get ahead","en":"make progress/career advancement","zh":"取得进展。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"to be broke","en":"to have no money","zh":"没钱。"},
+      {"term":"to make bank","en":"to make a lot of money","zh":"赚大钱。"},
+      {"term":"to live paycheck to paycheck","en":"just cover living expenses","zh":"月光族式生活。"},
+      {"term":"to be loaded","en":"very rich","zh":"很有钱。"},
+      {"term":"to be rolling in it","en":"very wealthy","zh":"财大气粗。"},
+      {"term":"to penny-pinching","en":"stingy","zh":"抠门。"},
+      {"term":"to blow money","en":"spend extravagantly","zh":"挥霍。"},
+      {"term":"to be well-off","en":"financially comfortable","zh":"小康。"},
+      {"term":"to strike it rich","en":"become rich suddenly","zh":"突然发财。"},
+      {"term":"to live large","en":"live extravagantly","zh":"阔绰生活。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"to hook up","en":"to have a casual sexual encounter","zh":"约炮/一夜情（粗俗）。"},
+      {"term":"to date","en":"to go out with someone","zh":"约会。"},
+      {"term":"to have chemistry","en":"mutual attraction","zh":"有感觉。"},
+      {"term":"to be single","en":"not in a relationship","zh":"单身。"},
+      {"term":"to tie the knot","en":"get married","zh":"结婚。"},
+      {"term":"to be exclusive","en":"only dating each other","zh":"稳定交往。"},
+      {"term":"to be seeing someone","en":"dating someone","zh":"在交往。"},
+      {"term":"to ghost someone","en":"suddenly stop communicating","zh":"人间蒸发，不再联系。"},
+      {"term":"to pop the question","en":"propose marriage","zh":"求婚。"},
+      {"term":"to play the field","en":"date multiple people","zh":"花心，四处约会。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"to feel under the weather","en":"to feel ill","zh":"感觉不舒服。"},
+      {"term":"to crash","en":"to collapse from exhaustion","zh":"疲劳倒下。"},
+      {"term":"to be wiped","en":"exhausted","zh":"累瘫了。"},
+      {"term":"to have a cold","en":"to catch a cold","zh":"感冒。"},
+      {"term":"to be in good shape","en":"physically fit","zh":"身体好。"},
+      {"term":"to be on the mend","en":"recovering","zh":"恢复中。"},
+      {"term":"to be knocked out","en":"stunned or asleep","zh":"晕倒或被击晕。"},
+      {"term":"to be burning out","en":"experiencing burnout","zh":"职业倦怠。"},
+      {"term":"to rest up","en":"recover by resting","zh":"好好休息恢复。"},
+      {"term":"to be run down","en":"tired and ill","zh":"疲惫生病。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"it's pouring","en":"it's raining heavily","zh":"下倾盆大雨。"},
+      {"term":"it's freezing","en":"very cold","zh":"非常冷。"},
+      {"term":"scorching hot","en":"very hot","zh":"热得要命。"},
+      {"term":"it's humid","en":"moist and sticky weather","zh":"潮湿。"},
+      {"term":"breezy","en":"windy but pleasant","zh":"微风。"},
+      {"term":"it sleeted","en":"mixed rain and snow","zh":"雨夹雪。"},
+      {"term":"it's overcast","en":"cloudy","zh":"阴天。"},
+      {"term":"there's a heatwave","en":"extended period of hot weather","zh":"热浪。"},
+      {"term":"it's drizzling","en":"light rain","zh":"毛毛雨。"},
+      {"term":"clear skies","en":"no clouds","zh":"晴空万里。"}
+    ]
+  },
+
+  "France": {
+    "人际关系": [
+      {"term":"mon pote","en":"my mate","zh":"我的伙计/朋友（法语口语）。"},
+      {"term":"mon ami","en":"my friend","zh":"朋友。"},
+      {"term":"être sur la même longueur d'onde","en":"be on the same wavelength","zh":"志同道合。"},
+      {"term":"se serrer la main","en":"shake hands","zh":"握手示意友好。"},
+      {"term":"avoir du monde autour de soi","en":"have many people around you","zh":"社交圈广。"},
+      {"term":"faire copain-copain","en":"be chummy","zh":"搞好关系（有点轻佻）。"},
+      {"term":"se prendre pour quelqu'un","en":"to act superior","zh":"自以为是。"},
+      {"term":"être pote avec","en":"to be pals with","zh":"与某人交好。"},
+      {"term":"connaître du monde","en":"to know people","zh":"有人脉。"},
+      {"term":"laisser tomber","en":"drop someone/thing","zh":"放弃某人/事情。"}
+    ],
+    "行为表现": [
+      {"term":"se débrouiller","en":"manage/get by","zh":"自己想办法应付。"},
+      {"term":"faire la grasse matinée","en":"sleep in","zh":"睡懒觉。"},
+      {"term":"se la couler douce","en":"take it easy","zh":"过得轻松。"},
+      {"term":"faire le malin","en":"act smart/wise","zh":"耍滑头。"},
+      {"term":"faire la fête","en":"party","zh":"参加派对。"},
+      {"term":"débarquer","en":"show up unexpectedly","zh":"突然出现。"},
+      {"term":"se barrer","en":"leave quickly","zh":"快走/溜走（口语）。"},
+      {"term":"dépoter","en":"do amazingly well","zh":"干得出色（俚语）。"},
+      {"term":"se planter","en":"mess up/fail","zh":"犯错，失败。"},
+      {"term":"se rattraper","en":"make up for it","zh":"弥补。"}
+    ],
+    "情绪状态": [
+      {"term":"être aux anges","en":"be overjoyed","zh":"欣喜若狂。"},
+      {"term":"être vert de rage","en":"be furious","zh":"气得发绿（夸张）。"},
+      {"term":"avoir le cafard","en":"to feel down","zh":"心情低落。"},
+      {"term":"être bouleversé","en":"be upset","zh":"心烦意乱。"},
+      {"term":"être content comme tout","en":"very happy","zh":"非常高兴。"},
+      {"term":"se fâcher tout rouge","en":"get very angry","zh":"怒不可遏。"},
+      {"term":"être dégoûté","en":"be disgusted/disappointed","zh":"表示厌恶或失望。"},
+      {"term":"être stressé","en":"be stressed","zh":"有压力。"},
+      {"term":"péter un plomb","en":"blow a fuse","zh":"极度生气或崩溃。"},
+      {"term":"avoir la pêche","en":"be full of energy","zh":"充满精力。"}
+    ],
+    "工作 / 学习": [
+      {"term":"bosser","en":"work (slang)","zh":"工作（口语）。"},
+      {"term":"se mettre au boulot","en":"get to work","zh":"开始工作。"},
+      {"term":"bachoter","en":"cram for exams","zh":"临时抱佛脚。"},
+      {"term":"faire la grève","en":"go on strike","zh":"罢工。"},
+      {"term":"être débordé","en":"be overwhelmed","zh":"应接不暇。"},
+      {"term":"prendre son pied","en":"enjoy oneself","zh":"享受。"},
+      {"term":"faire le pont","en":"take an extended weekend","zh":"连休。"},
+      {"term":"être surchargé","en":"overloaded with work","zh":"工作过重。"},
+      {"term":"se planter à un examen","en":"fail an exam","zh":"考试不及格。"},
+      {"term":"tenir le coup","en":"hold on/endure","zh":"坚持住。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"bourgeois","en":"middle/upper class","zh":"中产/资产阶级。"},
+      {"term":"bourgeoisie","en":"the bourgeoisie","zh":"资产阶级。"},
+      {"term":"faire fortune","en":"make a fortune","zh":"发财。"},
+      {"term":"être fauché","en":"be broke","zh":"身无分文。"},
+      {"term":"être nanti","en":"be well-off","zh":"富裕。"},
+      {"term":"se serrer la ceinture","en":"tighten your belt","zh":"节俭过日子。"},
+      {"term":"la classe moyenne","en":"middle class","zh":"中产阶级。"},
+      {"term":"dépenser une fortune","en":"spend a fortune","zh":"花很多钱。"},
+      {"term":"vivre modestement","en":"live modestly","zh":"过朴素生活。"},
+      {"term":"être riche comme Crésus","en":"as rich as Croesus","zh":"非常有钱。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"tomber amoureux","en":"fall in love","zh":"坠入爱河。"},
+      {"term":"faire la cour","en":"court someone","zh":"追求某人。"},
+      {"term":"être en couple","en":"be a couple","zh":"成为情侣。"},
+      {"term":"coup de foudre","en":"love at first sight","zh":"一见钟情。"},
+      {"term":"avoir un crush","en":"have a crush","zh":"暗恋。"},
+      {"term":"se marier","en":"get married","zh":"结婚。"},
+      {"term":"séparation","en":"separation","zh":"分离/分手。"},
+      {"term":"être fidèle","en":"stay faithful","zh":"忠诚。"},
+      {"term":"faire la tête","en":"sulk","zh":"闹别扭。"},
+      {"term":"rompre","en":"break up","zh":"分手。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"être en pleine forme","en":"be in great shape","zh":"非常健康。"},
+      {"term":"avoir la pêche","en":"be full of energy","zh":"有活力。"},
+      {"term":"être crevé","en":"be exhausted","zh":"累瘫。"},
+      {"term":"avoir mal au crâne","en":"have a headache","zh":"头痛。"},
+      {"term":"être malade","en":"be ill","zh":"生病。"},
+      {"term":"prendre soin de soi","en":"take care of oneself","zh":"照顾自己。"},
+      {"term":"se reposer","en":"rest","zh":"休息。"},
+      {"term":"être en convalescence","en":"be recovering","zh":"康复中。"},
+      {"term":"avoir la grippe","en":"have the flu","zh":"得流感。"},
+      {"term":"bronzer","en":"get a tan","zh":"晒黑。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"il pleut des cordes","en":"it's pouring","zh":"下倾盆大雨。"},
+      {"term":"il fait un froid de canard","en":"it's freezing","zh":"非常冷。"},
+      {"term":"il fait chaud","en":"it's hot","zh":"天气热。"},
+      {"term":"un temps à ne pas mettre un chien dehors","en":"awful weather","zh":"天气糟糕。"},
+      {"term":"il y a du brouillard","en":"it's foggy","zh":"有雾。"},
+      {"term":"ciel dégagé","en":"clear sky","zh":"晴朗。"},
+      {"term":"coup de vent","en":"gust of wind","zh":"一阵风。"},
+      {"term":"canicule","en":"heatwave","zh":"热浪。"},
+      {"term":"averses","en":"showers","zh":"阵雨。"},
+      {"term":"temps orageux","en":"stormy weather","zh":"暴风雨天气。"}
+    ]
+  },
+
+  "Thailand": {
+    "人际关系": [
+      {"term":"เพื่อน (phuean)","en":"friend","zh":"朋友（泰语）。"},
+      {"term":"เพื่อนซี้ (phuean si)","en":"close friend","zh":"密友。"},
+      {"term":"พี่น้อง (phi nong)","en":"brothers and sisters/close pals","zh":"亲密伙伴，如兄弟姐妹。"},
+      {"term":"อาอี๊ (aa-ee)","en":"auntie (slang familiar)","zh":"对熟人长辈的称呼（口语）。"},
+      {"term":"สนิทกัน (sanit kan)","en":"be close","zh":"关系亲近。"},
+      {"term":"ไม่ถูกกัน (mai thuk kan)","en":"not get along","zh":"不合。"},
+      {"term":"คบกัน (khop kan)","en":"to date/be friends","zh":"交往/做朋友。"},
+      {"term":"ฝากเนื้อฝากตัว (fak neua fak tua)","en":"to entrust oneself to someone","zh":"投靠/请多关照。"},
+      {"term":"รู้จักวงใน (ru jak wong nai)","en":"to know insiders","zh":"有人脉。"},
+      {"term":"เคารพ (khaorop)","en":"respect","zh":"尊敬。"}
+    ],
+    "行为表现": [
+      {"term":"สู้ (su)","en":"fight/strive","zh":"努力。"},
+      {"term":"ชิลล์ (chill)","en":"chill/relax","zh":"放松。"},
+      {"term":"รีบ (rip)","en":"hurry","zh":"赶快。"},
+      {"term":"หนี (ni)","en":"run away","zh":"逃走/放弃。"},
+      {"term":"โกง (kong)","en":"cheat","zh":"作弊/欺骗。"},
+      {"term":"พูดเล่น (phut len)","en":"joke around","zh":"开玩笑。"},
+      {"term":"ช่วยกัน (chuai kan)","en":"help each other","zh":"互相帮助。"},
+      {"term":"ทำงานหนัก (tham ngan nak)","en":"work hard","zh":"努力工作。"},
+      {"term":"ขี้เกียจ (khi kiachi)","en":"lazy","zh":"懒惰。"},
+      {"term":"ทำตัวดี (tham tua di)","en":"behave well","zh":"表现好。"}
+    ],
+    "情绪状态": [
+      {"term":"ดีใจ (dee jai)","en":"happy","zh":"高兴。"},
+      {"term":"เสียใจ (sia jai)","en":"sad","zh":"伤心。"},
+      {"term":"โกรธ (krot)","en":"angry","zh":"生气。"},
+      {"term":"ตื่นเต้น (tuen ten)","en":"excited","zh":"兴奋。"},
+      {"term":"กังวล (kangwon)","en":"worried","zh":"担心。"},
+      {"term":"เบื่อ (buea)","en":"bored","zh":"无聊。"},
+      {"term":"เครียด (kriat)","en":"stressed","zh":"压力大。"},
+      {"term":"สะเทือนใจ (sathuean jai)","en":"upset","zh":"感到难过。"},
+      {"term":"อึดอัด (ued at)","en":"uncomfortable","zh":"不自在。"},
+      {"term":"สดชื่น (sot chuen)","en":"refreshed","zh":"精神焕发。"}
+    ],
+    "工作 / 学习": [
+      {"term":"ทำงานหนัก (tham ngan nak)","en":"work hard","zh":"努力工作。"},
+      {"term":"ขี้เกียจ (khi kiachi)","en":"lazy","zh":"懒惰。"},
+      {"term":"เรียนหนัก (rian nak)","en":"study hard","zh":"用功读书。"},
+      {"term":"สอบตก (sop tok)","en":"fail an exam","zh":"考试不及格。"},
+      {"term":"เตรียมตัว (triam tua)","en":"prepare oneself","zh":"准备。"},
+      {"term":"ช่วยกัน (chuai kan)","en":"help each other","zh":"互帮互助。"},
+      {"term":"เลิกงาน (loek ngan)","en":"finish work","zh":"下班。"},
+      {"term":"นอนดึก (non duk)","en":"stay up late","zh":"熬夜。"},
+      {"term":"ตั้งใจเรียน (tang jai rian)","en":"study attentively","zh":"专心学习。"},
+      {"term":"พักผ่อน (phak phon)","en":"rest","zh":"休息。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"รวย (ruay)","en":"rich","zh":"富有。"},
+      {"term":"จน (jon)","en":"poor","zh":"贫穷。"},
+      {"term":"มีเงิน (mi ngoen)","en":"have money","zh":"有钱。"},
+      {"term":"อดออม (ot om)","en":"save money","zh":"节省。"},
+      {"term":"ใช้เงินฟุ่มเฟือย (chai ngoen fum fuey)","en":"spend lavishly","zh":"挥霍。"},
+      {"term":"รัดเข็มขัด (rat kem kat)","en":"tighten belt (save)","zh":"勒紧裤腰带。"},
+      {"term":"มีฐานะ (mi thanah)","en":"have status","zh":"有地位/富裕。"},
+      {"term":"หาเลี้ยงชีพ (ha liang cheep)","en":"earn a living","zh":"谋生。"},
+      {"term":"ลงทุน (long thun)","en":"invest","zh":"投资。"},
+      {"term":"โชคดี (chok dee)","en":"lucky","zh":"幸运。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"รัก (rak)","en":"love","zh":"爱。"},
+      {"term":"ชอบ (chop)","en":"like","zh":"喜欢。"},
+      {"term":"คบหา (kob ha)","en":"date someone","zh":"交往。"},
+      {"term":"หวง (huang)","en":"jealous","zh":"吃醋。"},
+      {"term":"เลิก (loek)","en":"break up","zh":"分手。"},
+      {"term":"แต่งงาน (taeng ngan)","en":"marry","zh":"结婚。"},
+      {"term":"รักแรกพบ (rak raek phop)","en":"love at first sight","zh":"一见钟情。"},
+      {"term":"ผูกพัน (phuk phan)","en":"bonded","zh":"产生羁绊。"},
+      {"term":"ห่วงใย (huang yai)","en":"care for","zh":"关心照顾。"},
+      {"term":"แอบชอบ (aep chop)","en":"have a crush","zh":"暗恋。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"สบายดี (sabai dee)","en":"feel well","zh":"感觉好。"},
+      {"term":"ป่วย (puay)","en":"sick","zh":"生病。"},
+      {"term":"เหนื่อย (neuy)","en":"tired","zh":"累。"},
+      {"term":"หิว (hiu)","en":"hungry","zh":"饿。"},
+      {"term":"อิ่ม (im)","en":"full/satisfied","zh":"吃饱。"},
+      {"term":"ใจสั่น (jai san)","en":"palpitations","zh":"心悸。"},
+      {"term":"ปวดหัว (puat hua)","en":"headache","zh":"头痛。"},
+      {"term":"นอนไม่พอ (non mai pho)","en":"not enough sleep","zh":"睡眠不足。"},
+      {"term":"สดชื่น (sot chuen)","en":"refreshed","zh":"精神好。"},
+      {"term":"อ่อนเพลีย (on pleeah)","en":"fatigued","zh":"疲乏。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"ร้อน (ron)","en":"hot","zh":"热。"},
+      {"term":"หนาว (nao)","en":"cold","zh":"冷。"},
+      {"term":"ชื้น (chuen)","en":"humid","zh":"潮湿。"},
+      {"term":"มีฝน (mi fon)","en":"raining","zh":"下雨。"},
+      {"term":"อากาศแจ่มใส (agat jaem sai)","en":"clear sky","zh":"晴朗。"},
+      {"term":"มีลม (mi lom)","en":"windy","zh":"有风。"},
+      {"term":"มีหมอก (mi mok)","en":"foggy","zh":"有雾。"},
+      {"term":"พายุ (payu)","en":"storm","zh":"暴风。"},
+      {"term":"แดดแรง (daet raeng)","en":"strong sun","zh":"太阳强烈。"},
+      {"term":"อากาศเปลี่ยนแปลง (agat plian plaeng)","en":"weather changes","zh":"天气变化。"}
+    ]
+  },
+
+  "Vietnam": {
+    "人际关系": [
+      {"term":"bạn bè","en":"friends","zh":"朋友。"},
+      {"term":"bằng hữu","en":"buddies","zh":"哥们/好友。"},
+      {"term":"quan hệ","en":"relations","zh":"人际关系。"},
+      {"term":"người quen","en":"acquaintance","zh":"熟人。"},
+      {"term":"bạn thân","en":"close friend","zh":"密友。"},
+      {"term":"chị em","en":"sisters (close friends)","zh":"像姐妹般关系。"},
+      {"term":"anh em","en":"brothers (close friends)","zh":"兄弟情谊。"},
+      {"term":"kết bạn","en":"make friends","zh":"结交朋友。"},
+      {"term":"vòng kết nối","en":"network","zh":"社交网络。"},
+      {"term":"ủng hộ","en":"support","zh":"支持。"}
+    ],
+    "行为表现": [
+      {"term":"làm ăn","en":"do business/work","zh":"做生意/工作。"},
+      {"term":"lười biếng","en":"lazy","zh":"懒惰。"},
+      {"term":"vội vàng","en":"hurry","zh":"匆忙。"},
+      {"term":"đánh lừa","en":"cheat","zh":"欺骗。"},
+      {"term":"đùa","en":"joke","zh":"开玩笑。"},
+      {"term":"gian lận","en":"fraud","zh":"舞弊。"},
+      {"term":"nỗ lực","en":"effort","zh":"努力。"},
+      {"term":"trốn","en":"hide/skip","zh":"逃避。"},
+      {"term":"thử sức","en":"give it a try","zh":"尝试。"},
+      {"term":"ra ngoài","en":"go out","zh":"出门。"}
+    ],
+    "情绪状态": [
+      {"term":"vui","en":"happy","zh":"高兴。"},
+      {"term":"buồn","en":"sad","zh":"难过。"},
+      {"term":"tức giận","en":"angry","zh":"生气。"},
+      {"term":"hồi hộp","en":"nervous","zh":"紧张。"},
+      {"term":"lo lắng","en":"worried","zh":"担心。"},
+      {"term":"thư giãn","en":"relaxed","zh":"放松。"},
+      {"term":"mệt mỏi","en":"tired","zh":"疲惫。"},
+      {"term":"bực bội","en":"irritated","zh":"烦躁。"},
+      {"term":"phấn khích","en":"excited","zh":"兴奋。"},
+      {"term":"sốc","en":"shocked","zh":"震惊。"}
+    ],
+    "工作 / 学习": [
+      {"term":"học gấp","en":"cram","zh":"临时抱佛脚。"},
+      {"term":"làm thêm","en":"part-time jobs","zh":"兼职。"},
+      {"term":"chăm chỉ","en":"diligent","zh":"勤奋。"},
+      {"term":"thi trượt","en":"fail exam","zh":"考试不及格。"},
+      {"term":"thi đỗ","en":"pass exam","zh":"考试通过。"},
+      {"term":"đổi việc","en":"change job","zh":"跳槽。"},
+      {"term":"nộp đơn","en":"apply","zh":"投简历。"},
+      {"term":"thực tập","en":"internship","zh":"实习。"},
+      {"term":"nghỉ phép","en":"take leave","zh":"请假。"},
+      {"term":"làm muộn","en":"work late","zh":"加班。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"giàu","en":"rich","zh":"有钱。"},
+      {"term":"nghèo","en":"poor","zh":"贫穷。"},
+      {"term":"trúng số","en":"win lottery","zh":"中大奖。"},
+      {"term":"chi tiêu","en":"spend","zh":"花钱。"},
+      {"term":"tiết kiệm","en":"save money","zh":"省钱。"},
+      {"term":"đầu tư","en":"invest","zh":"投资。"},
+      {"term":"vay nợ","en":"borrow money","zh":"借钱。"},
+      {"term":"làm giàu","en":"get rich","zh":"致富。"},
+      {"term":"thu nhập","en":"income","zh":"收入。"},
+      {"term":"chi tiêu hợp lý","en":"budgeting","zh":"合理消费。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"yêu","en":"love","zh":"爱。"},
+      {"term":"thích","en":"like","zh":"喜欢。"},
+      {"term":"tán tỉnh","en":"flirt","zh":"调情。"},
+      {"term":"cưới","en":"marry","zh":"结婚。"},
+      {"term":"ly hôn","en":"divorce","zh":"离婚。"},
+      {"term":"hẹn hò","en":"date","zh":"约会。"},
+      {"term":"ngoại tình","en":"cheat/affair","zh":"外遇。"},
+      {"term":"thương","en":"care for","zh":"关怀。"},
+      {"term":"ghét","en":"hate","zh":"讨厌。"},
+      {"term":"đính hôn","en":"engaged","zh":"订婚。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"khỏe","en":"healthy","zh":"健康。"},
+      {"term":"ốm","en":"sick","zh":"生病。"},
+      {"term":"mệt","en":"tired","zh":"疲乏。"},
+      {"term":"đau đầu","en":"headache","zh":"头痛。"},
+      {"term":"sốt","en":"fever","zh":"发烧。"},
+      {"term":"tiêu chảy","en":"diarrhea","zh":"腹泻。"},
+      {"term":"đau bụng","en":"stomachache","zh":"肚子痛。"},
+      {"term":"mất ngủ","en":"insomnia","zh":"失眠。"},
+      {"term":"cảm lạnh","en":"common cold","zh":"感冒。"},
+      {"term":"khỏe mạnh","en":"fit and well","zh":"身体健康。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"nắng","en":"sunny","zh":"晴朗。"},
+      {"term":"mưa","en":"rainy","zh":"下雨。"},
+      {"term":"gió","en":"windy","zh":"有风。"},
+      {"term":"ẩm ướt","en":"humid","zh":"潮湿。"},
+      {"term":"lạnh","en":"cold","zh":"寒冷。"},
+      {"term":"nóng","en":"hot","zh":"炎热。"},
+      {"term":"bão","en":"storm","zh":"风暴。"},
+      {"term":"sương mù","en":"fog","zh":"有雾。"},
+      {"term":"trời quang","en":"clear skies","zh":"晴空。"},
+      {"term":"mây","en":"cloudy","zh":"多云。"}
+    ]
+  },
+
+  "Indonesia": {
+    "人际关系": [
+      {"term":"teman","en":"friend","zh":"朋友。"},
+      {"term":"sahabat","en":"close friend","zh":"密友。"},
+      {"term":"saudara","en":"relative/brother","zh":"亲戚/兄弟。"},
+      {"term":"kenalan","en":"acquaintance","zh":"熟人。"},
+      {"term":"rekanku","en":"my mate","zh":"同伴。"},
+      {"term":"kawan","en":"pal","zh":"伙伴。"},
+      {"term":"teman lama","en":"old friend","zh":"老朋友。"},
+      {"term":"bergaul","en":"socialize","zh":"社交。"},
+      {"term":"percaya","en":"trust","zh":"信任。"},
+      {"term":"tolong","en":"help","zh":"帮忙。"}
+    ],
+    "行为表现": [
+      {"term":"malas","en":"lazy","zh":"懒。"},
+      {"term":"sibuk","en":"busy","zh":"忙碌。"},
+      {"term":"nganggur","en":"idle","zh":"无所事事。"},
+      {"term":"kerja keras","en":"work hard","zh":"努力工作。"},
+      {"term":"berbohong","en":"lie","zh":"说谎。"},
+      {"term":"bersembunyi","en":"hide","zh":"躲藏。"},
+      {"term":"berkelahi","en":"fight","zh":"打架。"},
+      {"term":"bercanda","en":"joke","zh":"开玩笑。"},
+      {"term":"mencuri","en":"steal","zh":"偷窃。"},
+      {"term":"membantu","en":"help","zh":"帮助。"}
+    ],
+    "情绪状态": [
+      {"term":"senang","en":"happy","zh":"高兴。"},
+      {"term":"sedih","en":"sad","zh":"悲伤。"},
+      {"term":"marah","en":"angry","zh":"生气。"},
+      {"term":"malu","en":"ashamed","zh":"害羞/羞愧。"},
+      {"term":"kaget","en":"surprised","zh":"惊讶。"},
+      {"term":"jengkel","en":"annoyed","zh":"恼怒。"},
+      {"term":"bosan","en":"bored","zh":"无聊。"},
+      {"term":"capek","en":"tired","zh":"疲惫。"},
+      {"term":"semangat","en":"spirited","zh":"有干劲。"},
+      {"term":"tenang","en":"calm","zh":"平静。"}
+    ],
+    "工作 / 学习": [
+      {"term":"kerja","en":"work","zh":"工作。"},
+      {"term":"belajar","en":"study","zh":"学习。"},
+      {"term":"bolos","en":"skip (school/work)","zh":"逃课/旷工。"},
+      {"term":"lembur","en":"overtime","zh":"加班。"},
+      {"term":"magang","en":"intern","zh":"实习。"},
+      {"term":"ujian","en":"exam","zh":"考试。"},
+      {"term":"lulus","en":"graduate/pass","zh":"通过/毕业。"},
+      {"term":"gaji","en":"salary","zh":"工资。"},
+      {"term":"promosi","en":"promotion","zh":"晋升。"},
+      {"term":"resign","en":"quit job","zh":"辞职。"}
+    ],
+    "社会阶层 / 财富": [
+      {"term":"kaya","en":"rich","zh":"有钱。"},
+      {"term":"miskin","en":"poor","zh":"贫穷。"},
+      {"term":"menghemat","en":"save money","zh":"省钱。"},
+      {"term":"boros","en":"spendthrift","zh":"挥霍。"},
+      {"term":"usaha","en":"business/effort","zh":"生意/努力。"},
+      {"term":"berinvestasi","en":"invest","zh":"投资。"},
+      {"term":"utang","en":"debt","zh":"债务。"},
+      {"term":"mendapat warisan","en":"inheritance","zh":"继承。"},
+      {"term":"mendulang rupiah","en":"earn money","zh":"赚钱。"},
+      {"term":"hidup sederhana","en":"live simply","zh":"简朴生活。"}
+    ],
+    "爱情 / 婚姻": [
+      {"term":"cinta","en":"love","zh":"爱。"},
+      {"term":"pacaran","en":"dating","zh":"约会/交往。"},
+      {"term":"putus","en":"break up","zh":"分手。"},
+      {"term":"menikah","en":"marry","zh":"结婚。"},
+      {"term":"selingkuh","en":"cheat on","zh":"出轨。"},
+      {"term":"sayang","en":"dear/care","zh":"疼爱。"},
+      {"term":"rindu","en":"miss someone","zh":"想念。"},
+      {"term":"lamaran","en":"proposal/engagement","zh":"求婚/订婚。"},
+      {"term":"cemburu","en":"jealous","zh":"吃醋。"},
+      {"term":"mesra","en":"affectionate","zh":"亲密。"}
+    ],
+    "健康 / 身体状态": [
+      {"term":"sehat","en":"healthy","zh":"健康。"},
+      {"term":"sakit","en":"sick","zh":"生病。"},
+      {"term":"capek","en":"tired","zh":"累。"},
+      {"term":"pusing","en":"dizzy","zh":"头晕。"},
+      {"term":"demam","en":"fever","zh":"发烧。"},
+      {"term":"batuk","en":"cough","zh":"咳嗽。"},
+      {"term":"flu","en":"flu","zh":"流感。"},
+      {"term":"mual","en":"nauseous","zh":"恶心。"},
+      {"term":"sembuh","en":"recover","zh":"康复。"},
+      {"term":"istirahat","en":"rest","zh":"休息。"}
+    ],
+    "自然环境 / 天气": [
+      {"term":"panas","en":"hot","zh":"热。"},
+      {"term":"hujan","en":"rain","zh":"下雨。"},
+      {"term":"berawan","en":"cloudy","zh":"多云。"},
+      {"term":"angin","en":"wind","zh":"有风。"},
+      {"term":"dingin","en":"cold","zh":"冷。"},
+      {"term":"lembap","en":"humid","zh":"潮湿。"},
+      {"term":"cerah","en":"clear","zh":"晴朗。"},
+      {"term":"bergelombang","en":"wavy (sea)","zh":"海浪。"},
+      {"term":"badai","en":"storm","zh":"风暴。"},
+      {"term":"kabut","en":"fog","zh":"雾。"}
+    ]
+  }
+};
+
+/* ====== UI LOGIC ====== */
+const countries = Object.keys(SLANG_DATA);
+const categoryOrder = [
+  "人际关系",
+  "行为表现",
+  "情绪状态",
+  "工作 / 学习",
+  "社会阶层 / 财富",
+  "爱情 / 婚姻",
+  "健康 / 身体状态",
+  "自然环境 / 天气"
+];
+
+// 中英文类别映射
+const categoryMap = {
+  "人际关系": "Relationships",
+  "行为表现": "Behavior",
+  "情绪状态": "Emotions",
+  "工作 / 学习": "Work/Study",
+  "社会阶层 / 财富": "Social Class/Wealth",
+  "爱情 / 婚姻": "Love/Marriage",
+  "健康 / 身体状态": "Health/Condition",
+  "自然环境 / 天气": "Nature/Weather"
+};
+
+let currentCountry = countries[0];
+let currentCategory = categoryOrder[0];
+let currentLang = "zh";
+
+const LANGS = [
+  {k:"zh", n:"中文"},
+  {k:"en", n:"English"},
+  {k:"fr", n:"Français"},
+  {k:"th", n:"ภาษาไทย"},
+  {k:"vi", n:"Tiếng Việt"},
+  {k:"id", n:"Bahasa Indonesia"}
+];
+
+function renderCountryList(){
+  const wrap = document.getElementById('countryList');
+  wrap.innerHTML='';
+  countries.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='country-item'+(c===currentCountry? ' active':'');
+    const pill = `<div class="country-pill">${c[0]}</div>`;
+    div.innerHTML = pill + `<div class="country-name">${c}</div>`;
+    div.onclick=()=>{currentCountry=c; renderAll();};
+    wrap.appendChild(div);
+  });
+}
+
+function renderCategoryList(){
+  const wrap = document.getElementById('categoryList');
+  wrap.innerHTML='';
+  categoryOrder.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className='cat-btn'+(cat===currentCategory? ' active':'');
+    // 显示中英文双语
+    btn.innerHTML = `<div style="font-size:14px;margin-bottom:2px;">${cat}</div><div style="font-size:11px;opacity:0.8;">${categoryMap[cat]}</div>`;
+    btn.onclick=()=>{currentCategory=cat; renderAll();};
+    wrap.appendChild(btn);
+  });
+}
+
+function renderSlangList(){
+  const wrap = document.getElementById('slangList');
+  wrap.innerHTML='';
+  const entries = (SLANG_DATA[currentCountry] && SLANG_DATA[currentCountry][currentCategory]) || [];
+  document.getElementById('centerTitle').textContent = `${currentCountry} — ${currentCategory}`;
+  entries.forEach(e=>{
+    const card = document.createElement('div');
+    card.className='item-card';
+    card.innerHTML = `<div class="item-term">${e.term}</div><div class="item-sub">${e.en || ''}</div>`;
+    card.onclick=()=>{showDetail(e);};
+    wrap.appendChild(card);
+  });
+}
+
+function buildExample(lang, term, note){
+  if(note){
+    if(lang==='zh') return '示例：' + note;
+    return 'Example: ' + note;
+  }
+  if(lang==='zh'){
+    return `例如：在合适的场合，人们会说“${term}”。`;
+  }
+  return `For example, people often say "${term}" in this kind of situation.`;
+}
+
+function showDetail(e){
+  document.getElementById('detailTerm').textContent = e.term;
+  document.getElementById('detailDef').textContent = e.zh || (e.en || '');
+  renderLangButtons();
+  renderLang(e, currentLang);
+}
+
+function renderLangButtons(){
+  const btns = document.getElementById('langButtons');
+  btns.innerHTML = '';
+  LANGS.forEach(l=>{
+    const b = document.createElement('div');
+    b.className = 'lang-btn'+(l.k===currentLang ? ' active':'');
+    b.textContent = l.n;
+    b.onclick = ()=>{
+      currentLang = l.k;
+      const term = document.getElementById('detailTerm').textContent;
+      const entries = SLANG_DATA[currentCountry][currentCategory] || [];
+      const obj = entries.find(x=>x.term===term);
+      renderLangButtons();
+      if(obj) renderLang(obj, currentLang);
+    };
+    btns.appendChild(b);
+  });
+}
+
+function buildExampleForLang(lang, term, note) {
+  // 根据不同语言构建示例文本
+  const examples = {
+    'zh': `例如：在合适的场合，人们会说"${term}"。`,
+    'en': `For example, people often say "${term}" in this kind of situation.`,
+    'fr': `Par exemple, les gens disent souvent "${term}" dans ce genre de situation.`,
+    'th': `ตัวอย่างเช่น ผู้คนมักจะพูดว่า "${term}" ในสถานการณ์แบบนี้`,
+    'vi': `Ví dụ: Trong một tình huống thích hợp, mọi người thường nói "${term}".`,
+    'id': `Contohnya: Dalam situasi yang sesuai, orang-orang sering mengatakan "${term}".`
+  };
+  
+  if(note) {
+    // 如果有自定义例句，则使用自定义例句
+    return note;
+  }
+  return examples[lang] || examples['en'];
+}
+
+function renderLang(e,lang){
+  const out = document.getElementById('detailExample');
+  const def = document.getElementById('detailDef');
+  if(!e) return;
+  
+  // 根据语言选择对应的解释和示例
+  switch(lang) {
+    case 'zh':
+      def.textContent = e.zh || '暂无中文解释。';
+      out.textContent = buildExampleForLang('zh', e.term, e.note);
+      break;
+    case 'en':
+      def.textContent = e.en || 'No English explanation yet.';
+      out.textContent = buildExampleForLang('en', e.term, e.note);
+      break;
+    case 'fr':
+      def.textContent = e.fr || (e.en || 'Pas d\'explication française disponible pour le moment.');
+      out.textContent = buildExampleForLang('fr', e.term, e.note_fr || e.note);
+      break;
+    case 'th':
+      def.textContent = e.th || (e.en || 'ไม่มีคำอธิบายภาษาไทยในขณะนี้');
+      out.textContent = buildExampleForLang('th', e.term, e.note_th || e.note);
+      break;
+    case 'vi':
+      def.textContent = e.vi || (e.en || 'Không có giải thích tiếng Việt vào thời điểm này.');
+      out.textContent = buildExampleForLang('vi', e.term, e.note_vi || e.note);
+      break;
+    case 'id':
+      def.textContent = e.id || (e.en || 'Tidak ada penjelasan Bahasa Indonesia untuk saat ini.');
+      out.textContent = buildExampleForLang('id', e.term, e.note_id || e.note);
+      break;
+    default:
+      def.textContent = e.en || e.zh || 'No explanation available.';
+      out.textContent = buildExampleForLang('en', e.term, e.note);
+  }
+}
+
+function renderAll(){
+  renderCountryList();
+  renderCategoryList();
+  renderSlangList();
+  document.getElementById('detailTerm').textContent='—';
+  document.getElementById('detailDef').textContent=
+    '请选择一条俚语 / 俗语查看多语种解释。';
+  document.getElementById('detailExample').textContent='';
+  renderLangButtons();
+}
+
+renderAll();
+
+/* cursor glow */
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e=>{
+  glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+
+/* download button */
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  const blob = new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'slang_translator_embedded_full.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
